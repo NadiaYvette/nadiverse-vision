@@ -22,83 +22,23 @@ The Nadiverse takes its name from its principal author, Nadia Chambers. It analo
 
 ---
 
-## Motivation & Architecture: Concepts in Plain English
-
-The Nadiverse is wide-ranging, spanning the kernel, compiler, textual communication, and programming itself on scales and scopes aspiring to Niklaus Wirth's Oberon Project.
-
-1. Sectile: the kernel
-  - page clustered superpaging for Telix with retrofits intended for
-    * Linux
-    * FreeBSD
-    * illumos
-    * Zircon
-    * seL4
-  - formal methods and verification
-  - Telix flagship kernel additionally featuring
-    * sublinear reserved memory footprint
-    * network-structured control plane
-    * pervasive asynchrony
-    * pervasive range/extent-based memory management
-    * gang scheduling
-    * clustering
-    * efficient SQ/CQ asynchronous native syscall interface
-    * Singularity/Midori-style low-level language support
-2. Ingolstadt: the compiler
-  - large-scale multilingualism
-    * seamless FFI between numerous languages
-    * compiling languages now suffering from compiler monocultures
-  - modelling semantics with algebraic effects
-  - category-theoretic infrastructure for
-    * documentation and comment auditing
-    * coding style
-    * program transformation
-    * program synthesis
-  - enabling Singularity/Midori strategies for Telix
-3. Indraprastha: text display and input
-  - leveraging advanced type systems for localisation and internationalisation frameworks
-  - integration with input methods
-  - extending coverage for accessibility e.g. Braille input and display
-  - integrating with machine translation assistance according to the translation field's norms
-  - enabling internationalisation, localisation, globalisation and accessibility Nadiverse-wide
-4. Cellarius: programming
-  - seeking "autonomous programming in the large"
-  - driving type-directed program synthesis with neural networks
-  - driving categorical program transformations with neural networks
-  - using neural networks to assist type-directed program synthesis internals
-  - AST-oriented editing tooling for neural networks' use
-  - ascending levels of code bundling hierarchy for increasing scales of program synthesis
-  - enabling the amount of programming required for the Nadiverse
-
-Quite a bit of this should likely go in `CHARTER.md` and `ARCHITECTURE.md`.
-
----
-
 ## Architectural Tier Map
 
-Here, to interpret "NYC", note the author's, Nadia Yvette Chambers', initials. Tier 5 might be a bit of a reach on account of material and cost constraints.
-
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│ TIER 5 `nyc/ix` on `nyc64`: Aspiring to an Analogue of Project Oberon? │
-│   ├── `nyc64`                (My Own CPU Architecture?)                │
-│   ├── `NYCstation`           (My Own Workstation Model?)               │
-│   ├── `NYCpad`               (My Own Laptop Model?)                    │
-│   ├── `NYCserver`            (My Own Midrange System Model?)           │
-│   └── `NYCiot`               (My Own IoT System Model?)                │
 ├────────────────────────────────────────────────────────────────────────┤
 │ TIER 4 Cellarius: `sarutahiko` et al for AI-Assisted Coding            │
 │   ├── `sarutahiko`           (IDE/Coding REPL inspired by Hermes)      │
 │   ├── `yamaarashi`           (Orchestrator inspired by `porcupine`)    │
 │   ├── `hashigakari`          (Database for Code-in-Database IDE)       │
 │   ├── `utai`                 (Neural Network SaaS Communication)       │
+│   ├── `kogaki`               (Protocol and Format Library)             │
 │   ├── `kagami-ita`           (Telemetry and Observability Library)     │
-│   └── `kogaki`               (Protocol and Format Library)             │
+│   └── `gargamelle`           (Category Theory Library)                 │
 ├────────────────────────────────────────────────────────────────────────┤
-│ TIER 3 Indraprastha: `vyasa` et al for i18n/l10n/g11n/ally             │
+│ TIER 3 Indraprastha: `vyasa` et al for i18n/l10n/g11n/a11y             │
 │   ├── `vyasa` (names needed) (Localisation and Internationalisation)   │
 │   ├── `vyasa`                (`vi` Analogue with i18n/l10n/g11n/a11y)  │
-│   ├── `vyasa`                (Input Methods for GUI and CLI)           │
-│   ├── `vyasa`                (RuntimeModel, ObsMor, Free VerifierAST)  │
+│   └── `vyasa`                (Input Methods for GUI and CLI)           │
 ├────────────────────────────────────────────────────────────────────────┤
 │ TIER 2 Ingolstadt: `frankenstein` et al for Compilation                │
 │   ├── `frankenstein`         (Massively Multilingual Compiler System)  │
@@ -115,7 +55,7 @@ Here, to interpret "NYC", note the author's, Nadia Yvette Chambers', initials. T
 
 ---
 
-## The 4 Constellation Suite
+## The 4 or 5 Constellation Suite
 
 | Tier | Constellation | Synopsis | Key Repertoire |
 | :--- | :--- | :--- | :--- |
@@ -131,7 +71,7 @@ Here, to interpret "NYC", note the author's, Nadia Yvette Chambers', initials. T
 
 - [`CHARTER.md`](CHARTER.md) — Overarching thesis, constellations, engineering principles & non-goals, and current horizon & active arcs.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — Dependencies and layers with diagrams, key cross-cutting invariants, repository & package map, and index of cross-repo ADRs.
-- [`docs/INDEX.md`](docs/INDEX.md) — Corpus inventory and reading maps -- to replace with ADRs?
+- [`adr/INDEX.md`](adr/INDEX.md) — Corpus inventory and reading maps -- to replace with ADRs?
 
 ---
 
