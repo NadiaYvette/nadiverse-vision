@@ -25,7 +25,7 @@ The Nadiverse takes its name from its principal author, Nadia Chambers. It analo
 ## Architectural Tier Map
 
 ```
-├────────────────────────────────────────────────────────────────────────┤
+┌────────────────────────────────────────────────────────────────────────┐
 │ TIER 4 Cellarius: `sarutahiko` et al for AI-Assisted Coding            │
 │   ├── `sarutahiko`           (IDE/Coding REPL inspired by Hermes)      │
 │   ├── `yamaarashi`           (Orchestrator inspired by `porcupine`)    │
@@ -33,6 +33,7 @@ The Nadiverse takes its name from its principal author, Nadia Chambers. It analo
 │   ├── `utai`                 (Neural Network SaaS Communication)       │
 │   ├── `kogaki`               (Protocol and Format Library)             │
 │   ├── `kagami-ita`           (Telemetry and Observability Library)     │
+│   ├── `gachi`                (Project Skeleton Creation & Update)      │
 │   └── `gargamelle`           (Category Theory Library)                 │
 ├────────────────────────────────────────────────────────────────────────┤
 │ TIER 3 Indraprastha: `vyasa` et al for i18n/l10n/g11n/a11y             │
@@ -55,15 +56,15 @@ The Nadiverse takes its name from its principal author, Nadia Chambers. It analo
 
 ---
 
-## The 4 or 5 Constellation Suite
+## The 4 Constellations
 
 | Tier | Constellation | Synopsis | Key Repertoire |
 | :--- | :--- | :--- | :--- |
-| **Tier 0** | RISC-V MMU Extensions | Dense Page Size Spectrum | `0x14` for SLBs like IBM POWER and `0x15` for every power of 2 translation size |
-| **Tier 1** | Sectile | Page Clustered Superpaging | Tessera system model for verification, `pgcl` retrofitting existing kernels and Telix building a full kernel atop it |
+| | Shared Foundations | general-purpose libraries  | `cek` for interpretation, `gongju` tools for functions and text, `polytropos` for row-polymorphic open ADTs, `penelope` for $(m,n,k,r)$-ary effects, `pykinos` for blocked/chunked data structures |
+| **Tier 0-1** | Sectile | Page Clustered Superpaging | Tessera system model for verification, `pgcl` retrofitting existing kernels and Telix building a full kernel atop it, RISC-V MMU Extensions |
 | **Tier 2** | Ingolstadt | Massively Multilingual Compiler System | POPLOG-like interoperability, plus programming language-related tooling for Sectile and Cellarius |
 | **Tier 3** | Indraprastha | `i18n`/`l10n`/`g11n`/`a11y` Text Communication | `vyasa` for editing, and other heretofore unnamed components for input and display leveraging advanced type systems |
-| **Tier 4** | Cellarius | AI-Assisted Coding REPL/IDE | `sarutahiko` for the REPL/IDE, `yamaarashi` for orchestration, `hashigakari` for code-in-database, `kagami-ita` for telemetry and observability, `utai` for communication with neural network SaaS, `kogaki` for codecs and formats, `gargamelle` for the category-theoretic modelling of programs |
+| **Tier 4** | Cellarius | AI-Assisted Coding REPL/IDE | `sarutahiko` for the REPL/IDE, `yamaarashi` for orchestration, `hashigakari` for code-in-database, `kagami-ita` for telemetry and observability, `utai` for communication with neural network SaaS, `kogaki` for codecs and formats, `gachi` for project skeleton creation and update, `gargamelle` for the category-theoretic modelling of programs |
 
 ---
 
