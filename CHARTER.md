@@ -33,7 +33,7 @@ Sectile contains
   * gang scheduling
   * clustering
   * efficient SQ/CQ asynchronous native syscall interface
-  * Singularity/Midori-style low-level language support
+  * Singularity/Midori-style support for higher-level safe languages in the kernel
 
 
 ### Ingolstadt: Massively Multilingual Compilation
@@ -50,7 +50,7 @@ Ingolstadt contains
   * coding style
   * program transformation
   * program synthesis
-- enabling Singularity/Midori strategies for Telix
+- enabling Singularity/Midori support for higher-level safe languages in the kernel for Telix
 
 
 ### Indraprastha: Typed Textual Communication
@@ -84,6 +84,9 @@ Cellarius contains
 - First-principles clean-room design in the Wirth/Oberon tradition, combining underused traditional ideas with state-of-the-art algorithms rather than layering patches onto legacy compromises.
 - Types and formal models as load-bearing structure, not afterthoughts: Rocq/Tessera for kernels, row-polymorphic open ADTs and algebraic effects for compilers, strongly-typed Fluent/l10n for text, and Goguen-Burstall institutions/liquid types for synthesis.
 - Local-first, forge-independent sovereignty: Multi-forge mirroring, cleanroom builds, and local/free-tier execution firewalls rather than single-vendor lock-in.
+- Custom silicon and other hardware are non-goals barring the resources to pursue them. Smaller-scale exploratory ideas are limited to QEMU patching and, if feasible, FPGA CPUs.
+- Indraprastha is paused until Cellarius increases coding throughput.
+- Sectile is paused until Ingolstadt gets far enough to be able to assist with the formal verification for Telix and retrofitting for pre-existing kernels.
 
 
 ## The Current Horizon and Active Arcs
