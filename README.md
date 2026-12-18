@@ -1,83 +1,56 @@
-# The Vision of the Nadiverse
+# The Nadiverse
 
-This repository is for the documentation of the vision pursued by the Nadiverse, meaning the software universe of Nadia Chambers.
+**Building and formally verifying scalable operating-system kernels—and the multilingual compiler and structured synthesis toolchain required to pull it off.**
+
+The Nadiverse is the software ecosystem of Nadia Chambers, organized into four constellations atop a layer of standalone Haskell foundation libraries. Everything in the active stack serves one closed engineering loop:
+
+> **Cellarius** (interactive environment, code database, and verified synthesis orchestrator) drives **Ingolstadt** (a massively multilingual compiler and transformation toolchain) in order to build, retrofit, and formally verify **Sectile** (virtual-memory algorithms, a clean-slate microkernel, and a Rocq machine model).
 
 **Mirrors:** [GitHub](https://github.com/NadiaYvette/nadiverse-vision) · [GitCode](https://gitcode.com/NadiaYvette/nadiverse-vision) · [Disroot](https://git.disroot.org/NadiaYvette/nadiverse-vision) · [Framagit](https://framagit.org/NadiaYvette/nadiverse-vision) · [Radicle Web](https://radicle.network/nodes/iris.radicle.network/rad:zqykaqjnoA8a1harMdQVsigC7VwH)
 
-1. `CHARTER.md` describes
-  - constellations, motivations and content of the constituent constellations
-  - engineering principles and explicit non-goals
-  - the current horizon and active arcs being pursued
-2. `ARCHITECTURE.md` describes or provides
-  - dependencies and layers of Nadiverse constellations, with diagrams
-  - key cross-cutting invariants
-  - the repositories and packages, with maps
-  - an index of cross-repo ADRs (Architecture Decision Records)
+---
+
+## Why This Exists (and Why You Don't Have to Buy All of It)
+
+Modern systems software is running into four compounding walls:
+1. **Virtual memory & kernel security:** Physical RAM has outgrown 4 KiB paging, while autonomous AI vulnerability discovery has turned formal kernel verification from academic polish into baseline survival.
+2. **Language silos in systems code:** Real kernels are already multilingual—spanning multiple assembly ISAs, systems languages, and theorem-prover specifications—yet toolchains still treat cross-language interop and verification as brittle glue.
+3. **The verification labor bottleneck:** Verified kernels and multilingual compilers require more code than ad-hoc editing can sustain, while unstructured LLM coding agents trade away rigor for speed.
+4. **Text as an afterthought:** Internationalization, localization, and accessibility are routinely bolted on too late to shape software architecture.
+
+Although these four tiers fit together as one vertical stack, **the pieces are built to pay rent independently**. Eight packages across Shared Foundations and Cellarius (`gongju`, `polytropos`, `penelope`, `pykinos`, `cek`, `smirk`, `gargamelle`, `gachi`) are standalone Hackage libraries usable today, `tessera` is a reusable Rocq machine model, and `pgcl` brings superpaging retrofits directly to existing kernels (Linux, FreeBSD, illumos, Zircon, seL4).
 
 ---
 
-## The Name
+## Architectural Overview
 
-The Nadiverse takes its name from its principal author, Nadia Chambers. It analogises the collection of software with a universe, which in turn fits with its notion of constellations for its high-level subdivisions.
-
----
-
-## Architectural Tier Map
-
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ TIER 4 Cellarius: `sarutahiko` et al for AI-Assisted Coding            │
-│   ├── `sarutahiko`           (IDE/Coding REPL inspired by Hermes)      │
-│   ├── `yamaarashi`           (Orchestrator inspired by `porcupine`)    │
-│   ├── `hashigakari`          (Database for Code-in-Database IDE)       │
-│   ├── `utai`                 (Neural Network SaaS Communication)       │
-│   ├── `kogaki`               (Protocol and Format Library)             │
-│   ├── `kagami-ita`           (Telemetry and Observability Library)     │
-│   ├── `gachi`                (Project Skeleton Creation & Update)      │
-│   └── `gargamelle`           (Category Theory Library)                 │
+│ TIER 4 · CELLARIUS  (Structured, Verifiable Coding in the Large)       │
+│   ├── sarutahiko   Coding REPL / IDE                                   │
+│   ├── yamaarashi   Category- and type-directed synthesis orchestrator  │
+│   ├── hashigakari  Structured code-in-database store                   │
+│   ├── gargamelle   Institutions, virtual equipments & verification     │
+│   ├── utai         Model / neural-network gateway                      │
+│   ├── kogaki       Wire protocols, codecs, and CLI i18n                │
+│   ├── kagami-ita   Telemetry and observability                         │
+│   └── gachi        Multi-language repo scaffolding & hygiene           │
 ├────────────────────────────────────────────────────────────────────────┤
-│ TIER 3 Indraprastha: `vyasa` et al for i18n/l10n/g11n/a11y             │
-│   ├── `vyasa` (names needed) (Localisation and Internationalisation)   │
-│   ├── `vyasa`                (`vi` Analogue with i18n/l10n/g11n/a11y)  │
-│   └── `vyasa`                (Input Methods for GUI and CLI)           │
+│ TIER 3 · INDRAPRASTHA  (Typed Text, i18n/l10n & Accessibility — Paused)│
+│   └── vyasa        Typed localization/i18n/a11y, structural editor,    │
+│                    and GUI/CLI input methods                           │
 ├────────────────────────────────────────────────────────────────────────┤
-│ TIER 2 Ingolstadt: `frankenstein` et al for Compilation                │
-│   ├── `frankenstein`         (Massively Multilingual Compiler System)  │
-│   ├── `organ-bank`           (Multilingual Language Support Library)   │
-│   ├── derived LSP tooling    (Integration Interface for IDEs and NNs)  │
-│   └── verification tooling   (`pgcl` Virtual Memory & Telix broadly)   │
+│ TIER 2 · INGOLSTADT  (Massively Multilingual Compilation)              │
+│   ├── frankenstein Unified multilingual compiler (OrganIR -> MLIR/GCC) │
+│   ├── organ-bank   Language front-ends and driver ecosystem            │
+│   └── tooling      Derived LSP services & kernel verification bridges  │
 ├────────────────────────────────────────────────────────────────────────┤
-│ TIER 0 & 1 Sectile: Telix, `pgcl` and RISC-V MMU Extensions for Kernel │
-│   ├── Telix                  (Broad Kernel Design; Virtual Memory Idea)│
-│   ├── `pgcl`                 (Retrofit Telix Virtual Memory to Kernels)│
-│   └── RISC-V MMU Extensions  (Showcasing Telix' Virtual Memory)        │
+│ TIER 0–1 · SECTILE  (North Star: Memory Scale & Verified Kernels)      │
+│   ├── tessera      Formal machine model in Rocq                        │
+│   ├── telix        Clean-slate microkernel for page-clustered VM       │
+│   ├── pgcl         Superpaging retrofits (Linux/BSD/illumos/Zircon/seL4│
+│   └── RISC-V MMU   Exploratory hardware extensions (QEMU / FPGA)       │
+├════════════════════════════════════════════════════════════════════════┤
+│ SHARED FOUNDATIONS  (Standalone Haskell Libraries, Live on Hackage)    │
+│   gongju · polytropos · penelope · pykinos · cek · smirk               │
 └────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## The 4 Constellations
-
-| Tier | Constellation | Synopsis | Key Repertoire |
-| :--- | :--- | :--- | :--- |
-| | Shared Foundations | general-purpose libraries  | `cek` for interpretation, `gongju` tools for functions and text, `polytropos` for row-polymorphic open ADTs, `penelope` for $(m,n,k,r)$-ary effects, `pykinos` for blocked/chunked data structures |
-| **Tier 0-1** | Sectile | Page Clustered Superpaging | Tessera system model for verification, `pgcl` retrofitting existing kernels and Telix building a full kernel atop it, RISC-V MMU Extensions |
-| **Tier 2** | Ingolstadt | Massively Multilingual Compiler System | POPLOG-like interoperability, plus programming language-related tooling for Sectile and Cellarius |
-| **Tier 3** | Indraprastha | `i18n`/`l10n`/`g11n`/`a11y` Text Communication | `vyasa` for editing, and other heretofore unnamed components for input and display leveraging advanced type systems |
-| **Tier 4** | Cellarius | AI-Assisted Coding REPL/IDE | `sarutahiko` for the REPL/IDE, `yamaarashi` for orchestration, `hashigakari` for code-in-database, `kagami-ita` for telemetry and observability, `utai` for communication with neural network SaaS, `kogaki` for codecs and formats, `gachi` for project skeleton creation and update, `gargamelle` for the category-theoretic modelling of programs |
-
----
-
-## Documentation Index
-
-- [`CHARTER.md`](CHARTER.md) — Overarching thesis, constellations, engineering principles & non-goals, and current horizon & active arcs.
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Dependencies and layers with diagrams, key cross-cutting invariants, repository & package map, and index of cross-repo ADRs.
-- [`adr/INDEX.md`](adr/INDEX.md) — Corpus inventory and reading maps -- to replace with ADRs?
-
----
-
-## License
-
-Licensed under the **Creative Commons Attribution Share Alike 4.0 International
- (CC-BY-SA-4.0)**.  
-See [`LICENSE`](LICENSE) for details.

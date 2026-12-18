@@ -64,6 +64,15 @@
 | **Tier 4 · Cellarius** | `gargamelle` | Goguen–Burstall institutions, virtual equipments, sheaf cohomology, `.gpatch` | Active (Hackage) |
 | **Tier 4 · Cellarius** | `gachi` | Multi-language repository scaffolding, hygiene schemas, and retrofit tooling | Active (Hackage) |
 
+## How the Tiers Mesh in Practice
+
+To see how a real engineering task crosses constellation boundaries, trace a single goal—**verifying a virtual-memory invariant spanning kernel assembly and high-level systems code**:
+
+1. **Query & orchestrate (Cellarius):** Through `sarutahiko`, an engineer (or `yamaarashi`) queries `hashigakari` for the relevant page-table modules and dependencies, decomposing the change into bounded, typed task packets.
+2. **Parse, lower & transform (Ingolstadt):** `organ-bank` ingests the kernel's source languages (e.g., C, Rust, or high-level safe kernel code plus target-ISA assembly) into `frankenstein`'s `OrganIR`, using `polytropos` open ADTs and `penelope` effect rows to attach memory-profile (`freestanding_linear`) and type metadata without duplicating AST definitions.
+3. **Check & witness (Cellarius $\leftrightarrow$ Sectile):** `gargamelle` translates cross-language boundary obligations across institutions and exports verification conditions against `tessera`'s Rocq machine model. Neural proposals from `utai` may suggest candidate patches or proof tactics, but only machine-checked deductive witnesses pass.
+4. **Emit & deploy (Ingolstadt $\to$ Sectile):** Verified `OrganIR` lowers via MLIR/GIMPLE/C11 into `telix` or a `pgcl` retrofit patchset, ready for cleanroom build and QEMU/FPGA testing.
+
 ## Index of Cross-Repo ADRs
 
 See [`adr/INDEX.md`](adr/INDEX.md) for the full table of Architecture Decision Records.
