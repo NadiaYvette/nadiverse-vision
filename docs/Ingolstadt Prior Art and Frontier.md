@@ -7,7 +7,6 @@ An audit of the Ingolstadt codebase as of December 2026 also surfaces **four imm
 ## **Who Else Has Built Pieces of Ingolstadt?**
 
 Because Ingolstadt deliberately bridges compiler construction, formal multi-language semantics, memory-management runtimes, safe kernel co-design, categorical module systems, and polyglot code indexing, its closest relatives sit in six research communities that rarely cite one another. Comparing Ingolstadt's actual implementation status—separating working mechanisms from partial or planned ones—against ten peer ecosystems across eight technical axes clarifies where the field is already crowded and where genuine white space remains.  
-!
 
 ### **Universal IRs, Multi-Language Compilers, and the Shadow of UNCOL**
 
@@ -43,7 +42,6 @@ In **e-graph optimization**, the field jumped dramatically between 2023 and 2026
 In **institutions, refined modules, and sheaf-cohomological verification**, **Hets / HetCASL / DOL** (Mossakowski, Maeder, Lüttich, and Codescu; \~100K lines of Haskell) is the canonical institution-based heterogeneous specification toolset154, while **AlgebraicJulia / Catlab / GATlab** implements generalized algebraic theories, pushouts, and CellularSheaves.jl while explicitly keeping formal verification certificates out of scope157. Neither serves as a live multilingual compiler linker. **Backpack** (Kilpatrick, Dreyer, Peyton Jones, and Marlow, POPL '14) delivers signature pushouts but checks only type and kind syntax1; **Liquid Haskell** (typeclass refinements, OOPSLA '20) and **Flux** for Rust (PLDI '23) check SMT refinements inside single languages161; and **Effectful Software Contracts** (Moy, Dimoulas, and Felleisen, POPL '24) monitor effectful behavior dynamically with blame163. Most time-sensitively for Ingolstadt, two unrefereed 2026 arXiv preprints have just entered the exact sheaf-cohomology verification space built atop Hansen and Ghrist (2019) and Ghrist and Riess's **Tarski Laplacian** for cellular sheaves of lattices (HHA '22)164: **Halley Young** (arXiv:2603.27015, Mar '26, *Sheaf-Cohomological Program Analysis*) models single-language Python analysis as Čech cohomology over refinement lattices with F₂ overlap disagreement cocycles where \$\\operatorname{rk}\\check{H}^1\$ bounds minimal independent fixes20, and independent researcher **Hiroyuki Nakahata** (arXiv:2608.21458, Aug '26; arXiv:2609.27638, Sep '26, *Foundations of Algebraic Architecture Theory*) formalizes local-to-global software architecture consistency and AI-generated semantic repair via Grothendieck sites and degree-one Čech obstructions21. Neither tackles Backpack mixin instantiation or cross-language ABI, effect, and memory-profile linking.  
 Finally, in **polyglot indexing and formal differential testing**, **Meta Glean** (also implemented in Haskell over RocksDB and Angle; indexing Stackage .hie files in 470 s vs. hiedb's 1,021 s in Simon Marlow's May 2025 benchmark)168, **Google Kythe** (cross-language generates/imputes edges for generated Protobuf bindings)171, **Sourcegraph SCIP** (reported by Meta engineer Don Stewart on Sourcegraph's announcement blog as 8x smaller and 3x faster to process than LSIF)172, and **GitHub Stack Graphs** (Creager and van Antwerpen, EVCS '23, build-free cross-repo name resolution)173 dominate industrial code navigation, while 2026 agent pipelines (arXiv:2604.07341, OctoLong) still orchestrate separate single-language LSPs175. None surface algebraic effect rows, linear/affine multiplicities, or FFI memory profiles across language boundaries3. On validation, Frankenstein's 3-leg K-Oracle setup parallels **Runtime Verification's K/KEQ**177 and **Utting, Webb, and Hayes** (arXiv:2212.01748, 2022), who differentially tested GraalVM IR optimizations against an executable Isabelle/HOL semantics178.  
 Synthesizing all six lineages reveals why the field fractures along two orthogonal tensions—language breadth versus static freestanding memory safety—leaving Ingolstadt aimed squarely at a contested but still unoccupied central intersection guarded by three concrete technical walls.  
-!
 
 ## **Honest Codebase Audit: What Stands Ready vs. What Blocks Submission**
 
@@ -63,7 +61,6 @@ At the same time, seven concrete gaps—six code/theory blockers plus one intern
 ## **Where Is Ingolstadt's Publishable Frontier?**
 
 Ingolstadt's publishable value is maximized by **unbundling** the constellation into five focused paper tracks—each targeted at a venue where your concrete intersection outpaces 2024–2027 rivals—while steering cleanly around three overcrowded or premature traps.  
-!
 
 ### **Track 1 (Flagship PL × Systems Anchor — PLDI / OOPSLA): Multi-Profile Perceus/Linear Interoperability and Static ABI Verification Over Harvested IRs**
 

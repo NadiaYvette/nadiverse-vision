@@ -6,7 +6,6 @@ That architectural breadth is also the constellation's primary vulnerability. Wh
 ## **1\. What the Cellarius Constellation Uniquely Offers**
 
 Across mainstream functional programming, developers routinely pay an impedance tax at every architectural boundary: nominal algebraic data types (ADTs) do not interoperate with structural rows without boilerplate repackaging; fast IO-backed effect libraries sacrifice multi-shot continuations and pre-execution static analysis; formal specification frameworks sit offline from runtime execution; and high-performance data structures force C or Rust FFI bridges that break portability across GHC versions. Cellarius attacks all four friction points simultaneously through a shared memory-layout and algebraic-interface discipline designed to serve the broader Nadiverse2.  
-!
 Five interlocking architectural capabilities distinguish Cellarius from standalone Haskell libraries and single-purpose academic prototypes:
 
 | Cellarius Component | Core Architectural Differentiation | Current Hackage & Workspace Footprint (Dec 2026\) |
@@ -46,7 +45,6 @@ In industrial Haskell developer tooling, **Mercury** leads fast feedback loops w
 ## **3\. How the Cellarius Constellation Compares**
 
 An honest comparative evaluation must separate **architectural capabilities already implemented in code**, **measured empirical advantages**, and **unmeasured runtime claims**. Available evidence reveals a sharp asymmetry: polytropos has author-measured compile-time gains over Haskell's incumbent row libraries, while penelope, gargamelle, pykinos, cek, and smirk currently compete on *expressiveness and semantic architecture* rather than published throughput or evaluation scores.  
-!
 
 ### **Subsystem-by-Subsystem Comparative Matrix**
 
@@ -65,7 +63,6 @@ Two cross-cutting comparisons warrant explicit attention. First, against **OxCam
 ## **4\. What Work You Still Need to Do**
 
 Your own DOC\_STRATEGY.md §4 ("code wins at runtime; notes corrected regardless")76 and linear-massiv 0.1.0.6's retraction of unverified BLAS claims41 define the exact engineering standard by which Cellarius must now be audited. Across the constellation, packaging to Hackage 0.1.x is largely complete, leaving **empirical benchmarks, open metatheory, internal documentation drift, and cross-package bridges** as the decisive remaining gaps.  
-!
 Executing the remaining work in strict leverage order resolves every blocker standing between Hackage 0.1.x releases and credible adoption or peer review:
 
 > 1. **Publish penelope runtime and allocation benchmarks:** Your penelope-effects/bench/Main.hs harness exists and penelope's inspection-testing gate checks for zero residual dictionaries and indirect jumps on the hot path3, yet zero wall-clock or allocation results are published4. Compile with \-O2 \-fproc-alignment=64 (per DOC\_STRATEGY.md §11) and benchmark penelope (Eff and Rope) head-to-head against effectful, bluefin, heftia, and mtl on the May 2025 Discourse workloads (filesize I/O, deep state, pure Throw/Catch, multi-shot nondeterminism, and scoped regions) to establish empirically whether two-phase elaborateAll plus unpacked OpF/OpH closes heftia's \~9× deep-state gap4.  
@@ -120,7 +117,6 @@ One architectural guardrail is essential for Wave 4: **do not inject Haskell run
 ## **7\. Where Is the Publishable Frontier? (2027 Venue & Compliance Strategy)**
 
 Cellarius is not one monolithic paper; attempting to compress the entire constellation into a single manuscript will invite rejection for insufficient evaluation depth. Instead, Cellarius supports **five distinct peer-reviewed papers**, each targeted at a specific 2027 research community and calibrated against realistic completion times measured from **December 19, 2026**.  
-!
 
 ### **The Five Highest-Leverage Paper Candidates**
 
